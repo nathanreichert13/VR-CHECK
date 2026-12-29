@@ -39,7 +39,7 @@ export default function Shell({ aba, usuario, aoSair, children }: Props) {
           </nav>
 
           <div className="navbar-direita">
-            {usuario && <span className="usuario">{usuario}</span>}
+            {usuario && <span className="usuario" title={usuario}>{usuario}</span>}
             {aoSair && (
               <button type="button" className="btn fantasma pequeno" onClick={aoSair}>
                 Sair

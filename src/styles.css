@@ -390,6 +390,17 @@ textarea { resize: vertical; line-height: 1.4; }
 .navbar-direita { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; }
 .usuario { font-size: 13px; color: var(--texto-2); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* Computador: laterais com a mesma largura, para as abas ficarem no centro exato da página
+   (qualquer que seja o tamanho do logo e do e-mail). */
+@media (min-width: 721px) {
+  .app .navbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); min-height: 60px; }
+  .marca { justify-self: start; }
+  .nav-topo { margin: 0; }
+  .nav-topo a { width: 100px; }
+  .navbar-direita { justify-self: end; max-width: 100%; margin-left: 0; }
+  .navbar-direita .btn { flex-shrink: 0; }
+}
+
 /* Barra de abas inferior (só no celular) */
 .tabbar { display: none; }
 @media (max-width: 720px) {
