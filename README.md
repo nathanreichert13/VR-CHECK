@@ -73,4 +73,4 @@ supabase/schema.sql    tabelas, bucket de fotos e regras de segurança
 ## Observações
 
 - O **ditado por voz** funciona no Chrome/Edge (Android e computador) e exige **HTTPS** (ou `localhost`). Onde não houver, use o microfone do teclado do celular.
-- As **Configurações** (administradora, cidade, cômodos padrão) ficam salvas em cada aparelho.
+- As **Configurações** (administradora, cidade, testemunhas fixas, cômodos padrão) ficam salvas em cada aparelho.

@@ -110,5 +110,7 @@ export interface Configuracoes {
   cidade: string
   vistoriador: string
   comodosPadrao: string[]
+  /** Testemunhas que já vêm preenchidas em cada nova vistoria. */
+  testemunhas: Pessoa[]
   textoCiente: string
 }

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { definirTema, useTema, type Tema } from '../lib/tema'
 import { carregarConfig, COMODOS_PADRAO, salvarConfig } from '../modelo'
 import CampoDocumento from '../components/CampoDocumento'
+import Pessoas from '../components/Pessoas'
 import type { Configuracoes as Config } from '../types'
 
 export default function Configuracoes() {
@@ -16,7 +17,11 @@ export default function Configuracoes() {
   }
 
   function salvar() {
-    salvarConfig({ ...c, comodosPadrao: c.comodosPadrao.map((s) => s.trim()).filter(Boolean) })
+    salvarConfig({
+      ...c,
+      comodosPadrao: c.comodosPadrao.map((s) => s.trim()).filter(Boolean),
+      testemunhas: c.testemunhas.filter((t) => t.nome.trim() || t.documento.trim()),
+    })
     setSalvo(true)
   }
 
@@ -63,6 +68,12 @@ export default function Configuracoes() {
           <span>Vistoriador padrão</span>
           <input value={c.vistoriador} onChange={(e) => alterar('vistoriador', e.target.value)} />
         </label>
+        <Pessoas
+          titulo="Testemunhas fixas"
+          pessoas={c.testemunhas}
+          aoMudar={(p) => alterar('testemunhas', p)}
+          rotuloAdicionar="Adicionar testemunha"
+        />
         <label className="campo">
           <span>Texto de ciência (cabeçalho do laudo)</span>
           <textarea rows={3} value={c.textoCiente} onChange={(e) => alterar('textoCiente', e.target.value)} />

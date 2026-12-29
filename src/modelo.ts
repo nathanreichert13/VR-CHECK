@@ -44,6 +44,7 @@ export const CONFIG_PADRAO: Configuracoes = {
   cidade: '',
   vistoriador: '',
   comodosPadrao: COMODOS_PADRAO,
+  testemunhas: [],
   textoCiente: TEXTO_CIENTE_PADRAO,
 }
 
@@ -79,6 +80,13 @@ export function novoMedidor(nome: string): Medidor {
   return { id: uid(), nome, leitura: '', fotos: [] }
 }
 
+/** Testemunhas fixas dos Ajustes, completadas com campos em branco até o mínimo de duas. */
+function testemunhasIniciais(config: Configuracoes): Pessoa[] {
+  const lista = config.testemunhas.map((t) => ({ ...t, id: uid() }))
+  while (lista.length < 2) lista.push(novaPessoa())
+  return lista
+}
+
 export function criarVistoria(config: Configuracoes): Vistoria {
   const agora = new Date().toISOString()
   return {
@@ -100,7 +108,7 @@ export function criarVistoria(config: Configuracoes): Vistoria {
     cidade: config.cidade,
     dataAssinatura: hojeISO(),
     administradora: { nome: config.administradoraNome, documento: config.administradoraDocumento },
-    testemunhas: [novaPessoa(), novaPessoa()],
+    testemunhas: testemunhasIniciais(config),
     criadoEm: agora,
     atualizadoEm: agora,
   }
